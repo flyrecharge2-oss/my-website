@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharsuguda ANM Training Center Cover</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Standard A4 Page Setup */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background: #ffffff;
+            padding: 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Outer Border */
+        .border-container {
+            border: 3px solid #000;
+            padding: 5px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .border-inner {
+            border: 1px solid #000;
+            height: 100%;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        /* Typography Styles */
+        h1.institution {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .logo-container {
+            margin: 15px 0;
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        .location {
+            font-size: 16pt;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .record-title {
+            font-size: 18pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .subject {
+            font-size: 14pt;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .sub-topic {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .topic-on {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .main-topic {
+            font-size: 26pt;
+            font-weight: bold;
+            color: #1a5276; /* Vibrant Blue color from image */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .exam-type {
+            font-size: 14pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 30px 0;
+        }
+
+        /* Signatures Section */
+        .signature-section {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            margin-top: 40px;
+            font-size: 13pt;
+            font-weight: bold;
+        }
+
+        .principal-sig {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-top: 50px;
+        }
+
+        .session {
+            font-size: 14pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 40px;
+        }
+
+        /* Print Settings */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                width: 100%;
+                height: 100vh;
+            }
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <div class="border-container">
+            <div class="border-inner">
+
+                <!-- Header Section -->
+                <div>
+                    <h1 class="institution">JHARSUGUDA ANM TRAININ CENTER<br>JHARSUGUDA</h1>
+                </div>
+
+                <!-- Logo Section -->
+                <div class="logo-container">
+                    <!-- Placeholder logo SVG recreating the emblem circular badge -->
+                    <svg class="logo" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="95" fill="none" stroke="#1b365d" stroke-width="4"/>
+                        <circle cx="100" cy="100" r="85" fill="#1b365d"/>
+                        <circle cx="100" cy="100" r="65" fill="#f4d03f"/>
+                        <text x="100" y="35" font-family="Arial" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">INSTITUTE OF NURSING & PARAMEDICAL SCIENCE</text>
+                        <text x="100" y="175" font-family="Arial" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">JHARSUGUDA</text>
+                        <!-- Center Symbol -->
+                        <path d="M 80,110 C 80,90 120,90 120,110 Z" fill="#1b365d" />
+                        <circle cx="100" cy="85" r="8" fill="#1b365d"/>
+                    </svg>
+                </div>
+
+                <!-- Body Content -->
+                <div>
+                    <div class="location">JHARSUGUDA</div>
+                    <div class="record-title">RECORD BOOK</div>
+                    <div class="subject">COMMUNITY HEALTH NURSING</div>
+                    <div class="sub-topic">CARE PLAN</div>
+                    <div class="topic-on">ON</div>
+                    <div class="main-topic">MALARIA</div>
+                </div>
+
+                <!-- Exam Section -->
+                <div class="exam-type">
+                    SUPLIMENTARY EXAMINATION
+                </div>
+
+                <!-- Signatures -->
+                <div style="width: 100%;">
+                    <div class="signature-section">
+                        <span>Signature of External</span>
+                        <span>Signature of Internal</span>
+                    </div>
+
+                    <div class="principal-sig">
+                        Signature Of Principal
+                    </div>
+                </div>
+
+                <!-- Footer Session -->
+                <div class="session">
+                    SESSION – 2024-2025
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

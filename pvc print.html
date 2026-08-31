@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC PVC Card Print Utility</title>
+    <!-- PDF.js library for handling PDF rendering locally -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <style>
+        :root {
+            --card-width: 85.60mm;
+            --card-height: 53.98mm;
+            /* L8050 PVC Tray standard internal spacing adjustments */
+            --tray-gap: 10mm; 
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .no-print {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover { background-color: #0056b3; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #218838; }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* Print Layout Container */
+        #print-area {
+            display: flex;
+            flex-direction: column;
+            gap: var(--tray-gap);
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* Exact PVC Dimensions with high-res overflow control */
+        .card-wrapper {
+            width: var(--card-width);
+            height: var(--card-height);
+            border: 1px dashed #ccc;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+
+        /* Print Rules */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-area {
+                margin: 0;
+                padding: 0;
+                display: flex !important;
+                /* Adjust positioning to align perfectly with L8050 Tray feed slot */
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+            .card-wrapper {
+                border: none !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print">
+        <h2>🖨️ CSC Dual PVC Card Print Setup (L8050)</h2>
+        <p>Aadhaar aur Ayushman PDF files upload karein. Dono ka Front ya Dono ka Back ek sath select karke print karein.</p>
+        
+        <div class="controls">
+            <div>
+                <label for="pdf-files">Select PDFs (Ek sath multiple select karein):</label>
+                <input type="file" id="pdf-files" accept="application/pdf" multiple>
+            </div>
+            <div>
+                <label for="print-side">Kaun sa side print karna hai?</label>
+                <select id="print-side">
+                    <option value="front">FRONT SIDE ONLY</option>
+                    <option value="back">BACK SIDE ONLY</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+                <button class="btn btn-success" style="width: 100%;" onclick="window.print()">Print To Tray</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- This area contains the accurately sized PVC dimensions during print -->
+    <div id="print-area"></div>
+
+    <script>
+        // Initialize PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const fileInput = document.getElementById('pdf-files');
+        const sideSelect = document.getElementById('print-side');
+        const printArea = document.getElementById('print-area');
+
+        let loadedPdfContexts = [];
+
+        fileInput.addEventListener('change', async (e) => {
+            const files = e.target.files;
+            loadedPdfContexts = [];
+            printArea.innerHTML = '';
+
+            for (let file of files) {
+                const fileReader = new FileReader();
+                fileReader.onload = async function () {
+                    const typedarray = new Uint8Array(this.result);
+                    const pdf = await pdfjsLib.getDocument(typedarray).promise;
+                    loadedPdfContexts.push(pdf);
+                    renderCards();
+                };
+                fileReader.readAsArrayBuffer(file);
+            }
+        });
+
+        sideSelect.addEventListener('change', renderCards);
+
+        async function renderCards() {
+            printArea.innerHTML = '';
+            const side = sideSelect.value;
+
+            // Maximum 2 slots on a standard L8050 PVC card tray
+            const maxCards = Math.min(loadedPdfContexts.length, 2);
+
+            for (let i = 0; i < maxCards; i++) {
+                const pdf = loadedPdfContexts[i];
+                
+                // Aadhaar/Ayushman generally contain front on page 1 and back on page 2
+                // If the document lacks 2 pages, it falls back gracefully to page 1
+                let pageNumber = (side === 'front') ? 1 : 2;
+                if (pdf.numPages < pageNumber) pageNumber = 1; 
+
+                const page = await pdf.getPage(pageNumber);
+                
+                // Create Card Containers matching target layout sizes
+                const wrapper = document.createElement('div');
+                wrapper.className = 'card-wrapper';
+
+                const canvas = document.createElement('canvas');
+                canvas.className = 'card-canvas';
+                wrapper.appendChild(canvas);
+                printArea.appendChild(wrapper);
+
+                const ctx = canvas.getContext('2d');
+                
+                // Render at high scaling (3x) to guarantee micro-text readability on PVC
+                const viewport = page.getViewport({ scale: 3.0 });
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                const renderContext = {
+                    canvasContext: ctx,
+                    viewport: viewport
+                };
+                
+                await page.render(renderContext).promise;
+            }
+        }
+    </script>
+</body>
+</html>

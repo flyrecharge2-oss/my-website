@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ପୁରୁଣା ଭୋଟର ସର୍ଟିଫିକେଟ (2002-2003)</title>
+
+<style>
+    body {
+        font-family: "Noto Serif Oriya", "Kalinga", "Times New Roman", serif;
+        background: #eaeaea;
+        padding: 20px;
+    }
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        border: 4px double #000;
+        padding: 25px;
+    }
+    h1, h2, h3 {
+        text-align: center;
+        margin: 4px;
+    }
+    .form-box {
+        border: 1px solid #aaa;
+        padding: 15px;
+        background: #f9f9f9;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        font-size: 16px;
+        box-sizing: border-box; /* Ensures padding doesn't stretch inputs */
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .btn-print {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        display: none; /* Hidden until generated */
+        width: 100%;
+    }
+
+    .certificate {
+        display: none;
+        border: 4px double #000;
+        padding: 30px;
+        margin-top: 20px;
+    }
+
+    .header {
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+    }
+
+    .logo {
+        width: 80px;
+    }
+
+    .cert-title {
+        font-size: 22px;
+        font-weight: bold;
+        text-decoration: underline;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .cert-text {
+        font-size: 18px;
+        line-height: 1.9;
+        margin-top: 20px;
+        text-align: justify;
+    }
+
+    .rules {
+        font-size: 16px;
+        margin-top: 25px;
+        border-top: 1px solid #000;
+        padding-top: 15px;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+
+    /* Print Styles */
+    @media print {
+        body { 
+            background: #fff; 
+            padding: 0; 
+        }
+        .container {
+            border: none;
+            padding: 0;
+        }
+        .form-box, button, h2 { 
+            display: none !important; 
+        }
+        .certificate { 
+            display: block; 
+            border: 4px double #000; /* Keeps border on the certificate itself */
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>ଭୋଟର ତଥ୍ୟ ଭରଣ (2002–2003)</h2>
+
+    <div class="form-box">
+        <label>ରାଜ୍ୟ</label>
+        <input id="state" placeholder="ଉଦାହରଣ: ଓଡ଼ିଶା">
+
+        <label>ଜିଲ୍ଲା</label>
+        <input id="district">
+
+        <label>ନିର୍ବାଚନ କ୍ଷେତ୍ର (Constituency)</label>
+        <input id="constituency">
+
+        <label>ବୁଥ୍ ନମ୍ବର</label>
+        <input id="booth">
+
+        <label>କ୍ରମିକ ସଂଖ୍ୟା (SL No)</label>
+        <input id="slno">
+
+        <label>ନାମ</label>
+        <input id="voter_name">
+
+        <label>ପିତାଙ୍କ ନାମ</label>
+        <input id="father">
+
+        <label>CSC ଅପରେଟରଙ୍କ ନାମ</label>
+        <input id="operator">
+
+        <button onclick="generate()">ସର୍ଟିଫିକେଟ ବନାନ୍ତୁ</button>
+    </div>
+
+    <div class="certificate" id="certificate">
+
+        <div class="header">
+            <img src="ashoka.png" class="logo" alt="National Emblem"><br>
+            <b>ଭାରତ ସରକାର</b><br>
+            <b>ନିର୍ବାଚନ ଆୟୋଗ, ଭାରତ</b>
+            <h3>ପ୍ରମାଣପତ୍ର</h3>
+        </div>
+
+        <div class="cert-title">ଭୋଟର ତଥ୍ୟ ପ୍ରମାଣପତ୍ର (2002–2003)</div>
+
+        <p class="cert-text">
+            ଏହା ଦ୍ୱାରା ପ୍ରମାଣିତ କରାଯାଉଛି ଯେ
+            ଶ୍ରୀ/ଶ୍ରୀମତୀ <b id="c_name"></b>,
+            ପିତାଙ୍କ ନାମ <b id="c_father"></b>,
+            ବର୍ଷ <b>2002–2003</b> ମସିହାର
+            ନିର୍ବାଚକ ନାମାବଳୀରେ ନିମ୍ନଲିଖିତ ତଥ୍ୟ ଅନୁସାରେ
+            ଭୋଟର ଭାବେ ପଞ୍ଜୀକୃତ ଥିଲେ ।
+        </p>
+
+        <p class="cert-text">
+            <b>ରାଜ୍ୟ:</b> <span id="c_state"></span><br>
+            <b>ଜିଲ୍ଲା:</b> <span id="c_district"></span><br>
+            <b>ନିର୍ବାଚନ କ୍ଷେତ୍ର:</b> <span id="c_const"></span><br>
+            <b>ବୁଥ୍ ନମ୍ବର:</b> <span id="c_booth"></span><br>
+            <b>କ୍ରମିକ ସଂଖ୍ୟା:</b> <span id="c_slno"></span>
+        </p>
+
+        <div class="rules">
+            <b>ନିୟମ ଓ ଶର୍ତ୍ତାବଳୀ:</b>
+            <ol>
+                <li>ଏହି ପ୍ରମାଣପତ୍ର ପୁରୁଣା ଭୋଟର ଅଭିଲେଖ ଆଧାରରେ ଜାରି କରାଯାଇଛି ।</li>
+                <li>ଏହା ଭୋଟର ପରିଚୟ ପତ୍ର (EPIC) ର ପରିବର୍ତ୍ତେ ଗ୍ରହଣୀୟ ନୁହେଁ ।</li>
+                <li>ଆଇନଗତ କିମ୍ବା ସରକାରୀ କାର୍ଯ୍ୟ ପାଇଁ ସମ୍ପର୍କିତ କାର୍ଯ୍ୟାଳୟ ଦ୍ୱାରା ସତ୍ୟାପନ ଆବଶ୍ୟକ ।</li>
+                <li>ଭୁଲ୍ ତଥ୍ୟ ଦେଇଥିଲେ ପ୍ରମାଣପତ୍ର ଅବୈଧ ମନାଯିବ ।</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <div>ତାରିଖ: ____________</div>
+            <div style="text-align: center;">
+                <b id="c_operator"></b><br>
+                CSC ଅପରେଟର
+            </div>
+        </div>
+
+    </div>
+
+    <button id="printBtn" class="btn-print" onclick="window.print()">ଡାଉନଲୋଡ୍ / ପ୍ରିଣ୍ଟ (Print)</button>
+
+</div>
+
+<script>
+    function generate() {
+        // Using document.getElementById is much safer than relying on global window variables
+        document.getElementById('c_state').innerText = document.getElementById('state').value;
+        document.getElementById('c_district').innerText = document.getElementById('district').value;
+        document.getElementById('c_const').innerText = document.getElementById('constituency').value;
+        document.getElementById('c_booth').innerText = document.getElementById('booth').value;
+        document.getElementById('c_slno').innerText = document.getElementById('slno').value;
+        document.getElementById('c_name').innerText = document.getElementById('voter_name').value;
+        document.getElementById('c_father').innerText = document.getElementById('father').value;
+        document.getElementById('c_operator').innerText = document.getElementById('operator').value;
+        
+        // Show certificate and print button
+        document.getElementById('certificate').style.display = "block";
+        document.getElementById('printBtn').style.display = "block";
+        
+        // Scroll to the bottom
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>

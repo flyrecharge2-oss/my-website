@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ID Card Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{font-family:Arial;background:#eee;}
+.page{display:flex;gap:20px;justify-content:center;margin-top:20px;}
+.card{
+  width:86mm;height:54mm;
+  background:#fff;border:1px solid #000;
+  padding:4mm;box-sizing:border-box;
+  font-weight:bold;
+}
+.front{position:relative;}
+.photo{width:22mm;height:28mm;border:1px solid #000;}
+.photo img{width:100%;height:100%;object-fit:cover;}
+.signature{width:22mm;height:10mm;border-top:1px solid #000;font-size:8px;text-align:center;}
+.signature img{width:100%;height:70%;object-fit:contain;}
+.data{font-size:10px;line-height:1.4;}
+.blue{color:blue;}
+.qr{position:absolute;right:3mm;bottom:3mm;}
+.back{
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;font-size:11px;
+}
+input{width:100%;margin-bottom:4px;}
+@media print{body{background:#fff;}}
+</style>
+</head>
+
+<body>
+
+<div style="width:320px;margin:auto;">
+<h3>Fill ID Card Data</h3>
+<input id="sr" placeholder="Service Request No">
+<input id="name" placeholder="Name">
+<input id="rel" placeholder="S/o / D/o / W/o">
+<input id="addr" placeholder="Address">
+<input id="ps" placeholder="Police Station">
+<input id="bg" placeholder="Blood Group">
+<input id="dob" placeholder="DOB">
+<input id="issued" placeholder="Issued At">
+<input id="emname" placeholder="Emergency Name">
+<input id="emmob" placeholder="Emergency Mobile">
+Photo: <input type="file" id="photoInp"><br>
+Signature: <input type="file" id="signInp"><br><br>
+
+<button onclick="generate()">Generate Card</button>
+<button onclick="makePDF()">Download PDF</button>
+</div>
+
+<div class="page">
+
+<!-- FRONT -->
+<div class="card front" id="frontCard">
+  <div style="display:flex;gap:4mm;">
+    <div>
+      <div class="photo"><img id="photo"></div>
+      <div class="signature">
+        <img id="sign"><br>Card Holder Signature
+      </div>
+    </div>
+    <div class="data">
+      <div class="blue">Service Request No: <span id="fsr"></span></div>
+      <div>Name: <span id="fname"></span></div>
+      <div>S/o/D/o/W/o: <span id="frel"></span></div>
+      <div>Address: <span id="faddr"></span></div>
+      <div>Police Station: <span id="fps"></span></div>
+      <div>Blood Group: <span id="fbg"></span></div>
+      <div>DOB: <span id="fdob"></span></div>
+    </div>
+  </div>
+  <div class="qr" id="qrFront"></div>
+</div>
+
+<!-- BACK -->
+<div class="card back" id="backCard">
+  <div>Emergency Contact</div>
+  <div>Name: <span id="bemname"></span></div>
+  <div>Mobile: <span id="bemmob"></span></div>
+  <div>Issued At: <span id="bissued"></span></div>
+  <br>
+  <div id="qrBack"></div>
+</div>
+
+</div>
+
+<script>
+function generate(){
+  fsr.innerText=sr.value;
+  fname.innerText=name.value;
+  frel.innerText=rel.value;
+  faddr.innerText=addr.value;
+  fps.innerText=ps.value;
+  fbg.innerText=bg.value;
+  fdob.innerText=dob.value;
+  bemname.innerText=emname.value;
+  bemmob.innerText=emmob.value;
+  bissued.innerText=issued.value;
+
+  if(photoInp.files[0]){
+    let r=new FileReader();
+    r.onload=e=>photo.src=e.target.result;
+    r.readAsDataURL(photoInp.files[0]);
+  }
+  if(signInp.files[0]){
+    let r=new FileReader();
+    r.onload=e=>sign.src=e.target.result;
+    r.readAsDataURL(signInp.files[0]);
+  }
+
+  qrFront.innerHTML="";
+  new QRCode(qrFront,{width:90,height:90,text:
+`Service Request No: ${sr.value}
+Name: ${name.value}
+Address: ${addr.value}
+DOB: ${dob.value}
+Verify at:
+https://citizenportal-op.gov.in/Citizen/Verify.aspx`
+});
+
+  qrBack.innerHTML="";
+  new QRCode(qrBack,{width:120,height:120,text:
+`Emergency Name: ${emname.value}
+Mobile: ${emmob.value}
+Issued At: ${issued.value}`
+});
+}
+
+async function makePDF(){
+  const { jsPDF } = window.jspdf;
+  const pdf=new jsPDF("landscape","mm",[86,54]);
+
+  let f=await html2canvas(frontCard,{scale:3});
+  pdf.addImage(f,"PNG",0,0,86,54);
+
+  pdf.addPage([86,54],"landscape");
+  let b=await html2canvas(backCard,{scale:3});
+  pdf.addImage(b,"PNG",0,0,86,54);
+
+  pdf.save("ID_CARD.pdf");
+}
+</script>
+
+</body>
+</html>

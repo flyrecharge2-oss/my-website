@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <title>ବରିଷ୍ଠ ନାଗରିକ ତୀର୍ଥ ଯାତ୍ରା ଯୋଜନା - ରସିଦ୍</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f7fafc; color: #1a1a1a; }
+        .container { max-width: 800px; margin: auto; border: 2px solid #1a365d; padding: 20px; background: #fff; border-radius: 8px; }
+        
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .header-table td { border: none; padding: 5px; vertical-align: middle; }
+        
+        .upload-container { cursor: pointer; display: inline-block; }
+        
+        .logo-box { width: 90px; height: 90px; border: 2px dashed #1a365d; text-align: center; font-size: 11px; color: #4a5568; background: #f7fafc; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .logo-box img { width: 100%; height: 100%; object-fit: contain; display: none; }
+        
+        .header-title { text-align: center; }
+        .header-title h3 { margin: 0; font-size: 15px; color: #2b6cb0; }
+        .header-title h2 { margin: 4px 0; font-size: 20px; color: #9b2c2c; }
+        .header-title p { margin: 2px 0; font-size: 13px; font-weight: bold; color: #2d3748; }
+        
+        .photo-box { width: 100px; height: 120px; border: 2px dashed #4a5568; text-align: center; font-size: 11px; color: #718096; background: #edf2f7; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+        .file-input { display: none; }
+        .divider { border-bottom: 2px solid #1a365d; margin-bottom: 15px; }
+
+        .form-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .form-table th, .form-table td { border: 1px solid #cbd5e0; padding: 8px 10px; font-size: 14px; }
+        .form-table th { background-color: #ebf8ff; color: #2b6cb0; text-align: left; width: 35%; font-weight: bold; }
+        
+        input[type="text"], input[type="date"], input[type="tel"] {
+            width: 100%; padding: 6px 8px; border: 1px solid #a0aec0; border-radius: 4px; font-size: 14px; box-sizing: border-box;
+        }
+
+        .info-section { background-color: #fffaf0; border: 1px solid #feebc8; border-radius: 6px; padding: 12px 15px; margin-bottom: 12px; }
+        .info-section h4 { margin: 0 0 6px 0; color: #c05621; font-size: 14px; }
+        .info-section ul { margin: 0; padding-left: 20px; font-size: 13px; color: #2d3748; }
+        .info-section li { margin-bottom: 3px; }
+
+        .footer-table { width: 100%; border-collapse: collapse; margin-top: 25px; border: none; }
+        .footer-table td { border: none; padding: 10px; font-size: 14px; font-weight: bold; }
+
+        .no-print { text-align: center; margin-top: 15px; }
+        .btn { background-color: #3182ce; color: white; border: none; padding: 10px 20px; font-size: 15px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+
+        @media print {
+            .no-print { display: none; }
+            body { background: white; margin: 0; }
+            .container { border: 2px solid #000; }
+            input { border: none !important; background: transparent !important; padding: 0 !important; font-weight: bold; }
+            .logo-box, .photo-box { border-style: solid; }
+            .logo-box span, .photo-box span { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <table class="header-table">
+        <tr>
+            <td style="width: 100px; text-align: center;">
+                <label for="logo-upload" class="upload-container">
+                    <div class="logo-box">
+                        <img id="logo-img" alt="Logo">
+                        <span id="logo-text">📁 Click to Upload LOGO</span>
+                    </div>
+                </label>
+                <input type="file" id="logo-upload" class="file-input" accept="image/*" onchange="previewImage(event, 'logo-img', 'logo-text')">
+            </td>
+            <td class="header-title">
+                <h3>ପର୍ଯ୍ୟଟନ ବିଭାଗ, ଓଡ଼ିଶା ସରକାର</h3>
+                <h2>ବରିଷ୍ଠ ନାଗରିକ ତୀର୍ଥ ଯାତ୍ରା ଯୋଜନା (BNTYY)</h2>
+                <p>ଆବେଦନ ପଞ୍ଜୀକରଣ ରସିଦ୍ / Application Receipt</p>
+            </td>
+            <td style="width: 110px; text-align: center;">
+                <label for="photo-upload" class="upload-container">
+                    <div class="photo-box">
+                        <img id="photo-img" alt="Photo">
+                        <span id="photo-text">📷 Click to Upload PHOTO</span>
+                    </div>
+                </label>
+                <input type="file" id="photo-upload" class="file-input" accept="image/*" onchange="previewImage(event, 'photo-img', 'photo-text')">
+            </td>
+        </tr>
+    </table>
+
+    <div class="divider"></div>
+
+    <table class="form-table">
+        <tr>
+            <th>Application ID (ଆବେଦନ ID)</th>
+            <td><input type="text" placeholder="ଉଦାହରଣ: BNTYY-2026-102938"></td>
+        </tr>
+        <tr>
+            <th>ଆବେଦନକାରୀଙ୍କ ନାମ (Applicant Name)</th>
+            <td><input type="text" placeholder="ଆବେଦନକାରୀଙ୍କ ନାମ ଲେଖନ୍ତୁ"></td>
+        </tr>
+        <tr>
+            <th>ଯାତ୍ରା ତାରିଖ (Journey Date)</th>
+            <td><input type="date"></td>
+        </tr>
+        <tr>
+            <th>ଯାତ୍ରା ସ୍ଥାନ (Place to Place)</th>
+            <td><input type="text" placeholder="ଉଦାହରଣ: ଭୁବନେଶ୍ୱର ରୁ ରାମେଶ୍ୱରମ୍"></td>
+        </tr>
+        <tr>
+            <th>ମୋବାଇଲ୍ ନମ୍ବର (Mobile No)</th>
+            <td><input type="tel" placeholder="10-ଡିଜିଟ୍ ମୋବାଇଲ୍ ନମ୍ବର"></td>
+        </tr>
+        <tr>
+            <th>ଅଫିସିଆଲ୍ ଯୋଗାଯୋଗ (Official Helpline)</th>
+            <td><input type="text" value="0674-2432177 / 9438382753" readonly></td>
+        </tr>
+    </table>
+
+    <div class="info-section">
+        <h4>📌 ସାଥୀରେ କ'ଣ ନେବାକୁ ପଡ଼ିବ (Checklist):</h4>
+        <ul>
+            <li>ମୂଳ ଆଧାର କାର୍ଡ (Original Aadhaar Card) ଏବଂ ଏହି ପଞ୍ଜୀକରଣ ରସିଦ୍‌।</li>
+            <li>ଡାକ୍ତରୀ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରମାଣପତ୍ର (Medical Fitness Certificate)।</li>
+            <li>ନିଜର ନିୟମିତ ବ୍ୟବହୃତ ଔଷଧ ଓ ପ୍ରାଥମିକ ଚିକିତ୍ସା ସାମଗ୍ରୀ।</li>
+            <li>୨ କପି ପାସପୋର୍ଟ ସାଇଜ୍ ଫୋଟୋ ଏବଂ ବ୍ୟକ୍ତିଗତ ବ୍ୟବହାର ଜିନିଷ।</li>
+        </ul>
+    </div>
+
+    <div class="info-section" style="background-color: #f0fff4; border-color: #c6f6d5;">
+        <h4 style="color: #276749;">🎁 ସରକାରଙ୍କ ତରଫରୁ ମିଳୁଥିବା ସୁବିଧା (Govt Facilities):</h4>
+        <ul>
+            <li>ମାଗଣା ରେଳ ଯାତାୟାତ, ରହିବା ଏବଂ ସାତ୍ତ୍ୱିକ ନିରାମିଶ ଖାଦ୍ୟପେୟ।</li>
+            <li>IRCTC ତରଫରୁ ସ୍ୱତନ୍ତ୍ର ଟ୍ରାଭେଲ୍ କିଟ୍ (ବ୍ୟାଗ୍, ଚାଦର, ବ୍ରଶ୍, ସାବୁନ୍ ଇତ୍ୟାଦି)।</li>
+            <li>ଯାତ୍ରା ସମୟରେ ଡାକ୍ତରୀ ଦଳ, ସୁରକ୍ଷା କର୍ମୀ ଓ ସ୍ୱେଚ୍ଛାସେବୀଙ୍କ ସହାୟତା।</li>
+        </ul>
+    </div>
+
+    <table class="footer-table">
+        <tr>
+            <td style="text-align: left;">ତାରିଖ (Date): ____________</td>
+            <td style="text-align: right;">ଅଧିକାରୀଙ୍କ ଦସ୍ତଖତ / ସିଲ୍ (Signature)</td>
+        </tr>
+    </table>
+</div>
+
+<div class="no-print">
+    <button class="btn" onclick="window.print()">🖨️ ପ୍ରିଣ୍ଟ କରନ୍ତୁ (Print Receipt)</button>
+</div>
+
+<script>
+    function previewImage(event, imgId, textId) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const output = document.getElementById(imgId);
+            output.src = reader.result;
+            output.style.display = 'block';
+            document.getElementById(textId).style.display = 'none';
+        };
+        if (event.target.files[0]) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriStack Smart Farmer ID Card Generator</title>
+    
+    <!-- Required Libraries for PDF Extraction, QR Code & Card Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #1b5e20;
+            margin: 0 0 5px 0;
+            font-size: 24px;
+        }
+        .header p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Upload Box */
+        .upload-card {
+            border: 2px dashed #27ae60;
+            background-color: #f1f8e9;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+        .upload-card:hover {
+            background-color: #e8f5e9;
+        }
+        .upload-card input {
+            display: none;
+        }
+        .upload-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2e7d32;
+            cursor: pointer;
+            display: block;
+        }
+        .upload-hint {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Form Details Grid */
+        .form-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .form-section h3 {
+            margin-top: 0;
+            font-size: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+        .grid-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .input-group input {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #2e7d32;
+        }
+
+        /* Action Buttons */
+        .btn-box {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-success {
+            background-color: #2e7d32;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #1b5e20;
+        }
+        .btn-primary {
+            background-color: #1565c0;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0d47a1;
+        }
+
+        /* ---------------- OFFICIAL SMART ID CARD STYLING (CR80 / PVC Ratio) ---------------- */
+        .card-preview-wrapper {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .pvc-card {
+            width: 350px;
+            height: 220px;
+            background: linear-gradient(135deg, #ffffff 0%, #f4fbf4 100%);
+            border-radius: 12px;
+            border: 1.5px solid #2e7d32;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #2e7d32;
+            padding-bottom: 4px;
+        }
+        .card-gov-text {
+            text-align: left;
+        }
+        .card-gov-text h4 {
+            margin: 0;
+            font-size: 10px;
+            color: #1b5e20;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card-gov-text p {
+            margin: 0;
+            font-size: 8px;
+            color: #666;
+            font-weight: bold;
+        }
+        .agri-badge {
+            background: #2e7d32;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Card Body */
+        .card-body {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 5px;
+            flex: 1;
+        }
+        .farmer-photo-box {
+            width: 75px;
+            height: 90px;
+            border: 1.5px solid #2e7d32;
+            border-radius: 6px;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .farmer-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .farmer-photo-box span {
+            font-size: 9px;
+            color: #2e7d32;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .farmer-details-list {
+            font-size: 9.5px;
+            line-height: 1.35;
+            color: #222;
+            flex: 1;
+        }
+        .farmer-details-list .row {
+            margin-bottom: 2px;
+        }
+        .farmer-details-list strong {
+            color: #1b5e20;
+            display: inline-block;
+            width: 72px;
+        }
+        .farmer-name {
+            font-size: 11px !important;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            border-top: 1px dashed #2e7d32;
+            padding-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8px;
+            color: #555;
+        }
+        .id-highlight {
+            font-weight: bold;
+            color: #b71c1c;
+            font-size: 10px;
+            background: #ffebee;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        /* Back Card Specific */
+        .back-body {
+            font-size: 9px;
+            line-height: 1.4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            flex: 1;
+        }
+        .back-details {
+            width: 65%;
+        }
+        .back-qr {
+            width: 35%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-qr div#qrCodeOutput {
+            padding: 3px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .back-disclaimer {
+            font-size: 7px;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            padding-top: 3px;
+        }
+
+        /* Status Toast */
+        #statusMsg {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 10px 0;
+            display: none;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .card-preview-wrapper {
+                margin: 0;
+                gap: 20px;
+            }
+            .pvc-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header no-print">
+        <h1>🌾 AgriStack Smart Farmer ID Card Generator</h1>
+        <p>Upload AgriStack Farmer Registry PDF to Auto-Extract Details & Generate Official PVC ID Card</p>
+    </div>
+
+    <!-- PDF Upload Area -->
+    <div class="upload-card no-print" onclick="document.getElementById('pdfInput').click()">
+        <input type="file" id="pdfInput" accept="application/pdf" onchange="handlePdfUpload(event)">
+        <div class="upload-label">📄 Click or Drag & Drop AgriStack PDF Here</div>
+        <div class="upload-hint">Auto-fetches Farmer ID, Name, Father's Name, DOB, Location & Land Details</div>
+    </div>
+
+    <div id="statusMsg"></div>
+
+    <!-- Editable Extracted Fields -->
+    <div class="form-section no-print" id="formSection">
+        <h3>Fetched Farmer Details (Edit if required)</h3>
+        <div class="grid-fields">
+            <div class="input-group">
+                <label>Farmer ID (AgriStack ID):</label>
+                <input type="text" id="fId" placeholder="e.g. AGRI-10029384" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Farmer Name (किसान का नाम):</label>
+                <input type="text" id="fName" placeholder="Full Name" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Father / Husband Name:</label>
+                <input type="text" id="fFather" placeholder="Relative Name" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Gender / DOB:</label>
+                <input type="text" id="fDobGender" placeholder="Male / DD-MM-YYYY" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Mobile Number:</label>
+                <input type="text" id="fMobile" placeholder="XXXXXXXXXX" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Village / Gram Panchayat:</label>
+                <input type="text" id="fVillage" placeholder="Village" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Block / Tehsil:</label>
+                <input type="text" id="fBlock" placeholder="Tehsil / Sub-District" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>District & State:</label>
+                <input type="text" id="fDistrictState" placeholder="District, State" oninput="updateCardPreview()">
+            </div>
+            <div class="input-group">
+                <label>Photo (Optional):</label>
+                <input type="file" id="fPhoto" accept="image/*" onchange="loadPhoto(event)">
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <button class="btn btn-success" onclick="updateCardPreview()">🔄 Refresh Card</button>
+            <button class="btn btn-primary" onclick="downloadCard()">📥 Download Smart ID Card (HD Image)</button>
+            <button class="btn" style="background:#455a64; color:#fff;" onclick="window.print()">🖨️ Print Direct</button>
+        </div>
+    </div>
+
+    <!-- ID Card Preview (Front & Back) -->
+    <div class="card-preview-wrapper" id="idCardCaptureArea">
+        
+        <!-- FRONT SIDE -->
+        <div class="pvc-card" id="frontCard">
+            <div class="card-header">
+                <div class="card-gov-text">
+                    <h4>AgriStack - Digital Public Infrastructure</h4>
+                    <p>Department of Agriculture & Farmers Welfare</p>
+                </div>
+                <div class="agri-badge">Farmer ID</div>
+            </div>
+
+            <div class="card-body">
+                <div class="farmer-photo-box" id="photoPreviewBox">
+                    <span id="photoPlaceholder">PHOTO</span>
+                </div>
+                <div class="farmer-details-list">
+                    <div class="row"><span class="farmer-name" id="cardName">RAMESH KUMAR</span></div>
+                    <div class="row"><strong>Father/Husband:</strong> <span id="cardFather">Suresh Kumar</span></div>
+                    <div class="row"><strong>DOB / Gender:</strong> <span id="cardDobGender">01/01/1985 | Male</span></div>
+                    <div class="row"><strong>Mobile:</strong> <span id="cardMobile">XXXXXX0000</span></div>
+                    <div class="row"><strong>Village:</strong> <span id="cardVillage">Rampur</span></div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <div>AgriStack ID: <span class="id-highlight" id="cardId">AGRI-XXXXXXXX</span></div>
+                <div style="font-weight: bold; color: #2e7d32;">GOVT OF INDIA</div>
+            </div>
+        </div>
+
+        <!-- BACK SIDE -->
+        <div class="pvc-card" id="backCard">
+            <div class="card-header">
+                <div class="card-gov-text">
+                    <h4>Farmer Registry - Land & Location</h4>
+                    <p>National AgriStack Database</p>
+                </div>
+                <div class="agri-badge">Official</div>
+            </div>
+
+            <div class="back-body">
+                <div class="back-details">
+                    <div style="margin-bottom: 3px;"><strong>Tehsil/Block:</strong> <span id="cardBlock">Tehsil Name</span></div>
+                    <div style="margin-bottom: 3px;"><strong>District/State:</strong> <span id="cardDistState">District, State</span></div>
+                    <div style="margin-bottom: 3px;"><strong>Registry Status:</strong> <span style="color:#2e7d32; font-weight:bold;">Verified (Active)</span></div>
+                    <div style="margin-bottom: 3px;"><strong>Issued By:</strong> AgriStack Portal</div>
+                </div>
+                <div class="back-qr">
+                    <div id="qrCodeOutput"></div>
+                    <span style="font-size: 7px; color: #444; margin-top: 3px; font-weight: bold;">Scan to Verify</span>
+                </div>
+            </div>
+
+            <div class="back-disclaimer">
+                This digital card is valid for availing benefits under Government Agriculture Schemes (PM-KISAN, KCC, Crop Insurance).
+            </div>
+
+            <div class="card-footer" style="border:none; padding-top: 2px;">
+                <span>Helpline: 1800-180-1551</span>
+                <span>agristack.gov.in</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // PDF.js worker configuration
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+    let extractedData = {};
+
+    function showStatus(text, color = '#2e7d32') {
+        const msg = document.getElementById('statusMsg');
+        msg.style.display = 'block';
+        msg.style.color = color;
+        msg.innerText = text;
+    }
+
+    // Read and Extract text from AgriStack PDF
+    async function handlePdfUpload(event) {
+        const file = event.target.files[0];
+        if (!file || file.type !== 'application/pdf') {
+            alert('Kripya valid PDF file select karein!');
+            return;
+        }
+
+        showStatus('⏳ Reading & Extracting AgriStack Data from PDF...');
+
+        const fileReader = new FileReader();
+        fileReader.onload = async function () {
+            try {
+                const typedarray = new Uint8Array(this.result);
+                const pdf = await pdfjsLib.getDocument(typedarray).promise;
+                
+                let fullText = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const textContent = await page.getTextContent();
+                    const pageText = textContent.items.map(item => item.str).join(' ');
+                    fullText += pageText + '\n ';
+                }
+
+                parseAgriStackData(fullText);
+                showStatus('✅ Details Extracted Successfully!', '#2e7d32');
+            } catch (err) {
+                console.error(err);
+                showStatus('❌ Failed to parse PDF. Please verify or enter details manually.', '#c62828');
+            }
+        };
+        fileReader.readAsArrayBuffer(file);
+    }
+
+    // Regular Expression Parsing for AgriStack / Farmer Registry format
+    function parseAgriStackData(text) {
+        const cleanText = text.replace(/\s+/g, ' ');
+
+        // Patterns common in AgriStack, PM-Kisan & State Farmer Registries
+        const idMatch = cleanText.match(/(?:Farmer ID|AgriStack ID|Kisan ID|Registration No)[\s:]*([A-Z0-9\-\/]{6,20})/i);
+        const nameMatch = cleanText.match(/(?:Farmer Name|Name|Kisan Ka Naam)[\s:]*([A-Za-z\s]{3,35})(?=\s+(?:Father|Husband|DOB|Gender|Mobile|Relation))/i);
+        const fatherMatch = cleanText.match(/(?:Father'?s? Name|Husband'?s? Name|Pita Ka Naam|Relative Name)[\s:]*([A-Za-z\s]{3,35})(?=\s+(?:DOB|Gender|Mobile|Village|Address))/i);
+        const dobMatch = cleanText.match(/(?:DOB|Date of Birth)[\s:]*(\d{2}[\/\-]\d{2}[\/\-]\d{4})/i);
+        const genderMatch = cleanText.match(/(?:Gender|Linga)[\s:]*(Male|Female|Transgender|M|F)/i);
+        const mobileMatch = cleanText.match(/(?:Mobile|Phone|Contact)[\s:]*([0-9Xx]{10,12})/i);
+        const villageMatch = cleanText.match(/(?:Village|Gram Panchayat|Gaon)[\s:]*([A-Za-z\s]{3,25})(?=\s+(?:Tehsil|Block|Sub District|District))/i);
+        const blockMatch = cleanText.match(/(?:Block|Tehsil|Sub-District)[\s:]*([A-Za-z\s]{3,25})(?=\s+(?:District|State))/i);
+        const districtMatch = cleanText.match(/(?:District)[\s:]*([A-Za-z\s]{3,25})/i);
+        const stateMatch = cleanText.match(/(?:State)[\s:]*([A-Za-z\s]{3,25})/i);
+
+        // Fill form fields
+        document.getElementById('fId').value = idMatch ? idMatch[1].trim() : ('AGRI-' + Math.floor(10000000 + Math.random() * 90000000));
+        document.getElementById('fName').value = nameMatch ? nameMatch[1].trim() : 'Farmer Name';
+        document.getElementById('fFather').value = fatherMatch ? fatherMatch[1].trim() : 'Father / Guardian';
+        
+        const dob = dobMatch ? dobMatch[1] : '01/01/1985';
+        const gender = genderMatch ? (genderMatch[1].startsWith('M') ? 'Male' : 'Female') : 'Male';
+        document.getElementById('fDobGender').value = `${dob} | ${gender}`;
+
+        document.getElementById('fMobile').value = mobileMatch ? mobileMatch[1] : 'XXXXXX0000';
+        document.getElementById('fVillage').value = villageMatch ? villageMatch[1].trim() : 'Local Village';
+        document.getElementById('fBlock').value = blockMatch ? blockMatch[1].trim() : 'Tehsil Area';
+
+        const dist = districtMatch ? districtMatch[1].trim() : 'District';
+        const state = stateMatch ? stateMatch[1].trim() : 'State';
+        document.getElementById('fDistrictState').value = `${dist}, ${state}`;
+
+        updateCardPreview();
+    }
+
+    // Refresh Card UI & Generate QR Code
+    function updateCardPreview() {
+        const id = document.getElementById('fId').value || 'AGRI-00000000';
+        const name = document.getElementById('fName').value || 'Farmer Name';
+        const father = document.getElementById('fFather').value || 'Father Name';
+        const dobGender = document.getElementById('fDobGender').value || 'N/A';
+        const mobile = document.getElementById('fMobile').value || 'N/A';
+        const village = document.getElementById('fVillage').value || 'N/A';
+        const block = document.getElementById('fBlock').value || 'N/A';
+        const distState = document.getElementById('fDistrictState').value || 'N/A';
+
+        // Update Text Elements
+        document.getElementById('cardId').innerText = id;
+        document.getElementById('cardName').innerText = name.toUpperCase();
+        document.getElementById('cardFather').innerText = father;
+        document.getElementById('cardDobGender').innerText = dobGender;
+        document.getElementById('cardMobile').innerText = mobile;
+        document.getElementById('cardVillage').innerText = village;
+        document.getElementById('cardBlock').innerText = block;
+        document.getElementById('cardDistState').innerText = distState;
+
+        // Generate Dynamic QR Code
+        const qrContainer = document.getElementById('qrCodeOutput');
+        qrContainer.innerHTML = '';
+        const qrText = `AgriStack Verified\nID: ${id}\nName: ${name}\nVillage: ${village}\nBlock: ${block}\nDistrict: ${distState}`;
+        
+        new QRCode(qrContainer, {
+            text: qrText,
+            width: 70,
+            height: 70,
+            colorDark: "#1b5e20",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    }
+
+    // Handle Photo Upload
+    function loadPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const box = document.getElementById('photoPreviewBox');
+                box.innerHTML = `<img src="${e.target.result}" alt="Farmer Photo">`;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Download Card as Image (PVC Ready)
+    function downloadCard() {
+        const target = document.getElementById('idCardCaptureArea');
+        showStatus('Rendering High Quality Card Image...');
+
+        html2canvas(target, {
+            scale: 3, // High Resolution for sharp printing
+            useCORS: true,
+            backgroundColor: null
+        }).then(canvas => {
+            const link = document.createElement('a');
+            const farmerName = document.getElementById('fName').value.replace(/\s+/g, '_') || 'Farmer';
+            link.download = `AgriStack_Smart_ID_${farmerName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showStatus('🎉 Card Downloaded Successfully!', '#2e7d32');
+        }).catch(err => {
+            console.error(err);
+            alert('Failed to export card image.');
+        });
+    }
+
+    // Initialize Default View
+    window.onload = function() {
+        updateCardPreview();
+    };
+</script>
+
+</body>
+</html>

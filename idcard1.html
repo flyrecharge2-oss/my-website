@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Universal Professional ID Card Generator</title>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #eef2f5;
+  color: #333;
+  padding: 30px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #1b4332;
+  font-weight: 700;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 1050px;
+  width: 100%;
+}
+
+/* FORM STYLING */
+form {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1b4332;
+  border-bottom: 1.5px solid #d8f3dc;
+  padding-bottom: 3px;
+  margin-top: 4px;
+}
+
+form label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #2d6a4f;
+  margin-bottom: -5px;
+}
+
+input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #d8e2dc;
+  border-radius: 6px;
+  font-size: 12.5px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input[type="file"] {
+  padding: 4px 6px;
+  font-size: 11px;
+}
+
+input:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.15);
+}
+
+button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #2d6a4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: #1b4332;
+}
+
+/* ID CARD CONTAINER (Standard CR-80 Size: 86mm x 54mm) */
+#card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 20px;
+}
+
+#card {
+  width: 86mm;
+  height: 54mm;
+  background: #ffffff;
+  border-radius: 4mm;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #ffffff;
+  height: 14mm;
+  display: flex;
+  align-items: center;
+  padding: 0 3.5mm;
+  gap: 2.5mm;
+  border-bottom: 1.5px solid #d8f3dc;
+}
+
+.logo {
+  width: 9.5mm;
+  height: 9.5mm;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  border: 1px solid #fff;
+  flex-shrink: 0;
+}
+
+.org-info {
+  text-align: left;
+  overflow: hidden;
+  flex: 1;
+}
+
+.org-title {
+  font-size: 3.1mm;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.org-sub {
+  font-size: 1.8mm;
+  color: #b7e4c7;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* CARD BODY */
+.card-body {
+  display: flex;
+  padding: 2.5mm 3.5mm;
+  gap: 3mm;
+  height: 33mm;
+  position: relative;
+  z-index: 1;
+}
+
+/* PHOTO AREA */
+.photo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 22mm;
+}
+
+.photo {
+  width: 21mm;
+  height: 25.5mm;
+  border-radius: 2mm;
+  border: 1.5px solid #2d6a4f;
+  object-fit: cover;
+  background: #f0fdf4;
+}
+
+/* DETAILS AREA */
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 2mm;
+  line-height: 1.35;
+  color: #333;
+}
+
+.name {
+  font-size: 3.1mm;
+  font-weight: 700;
+  color: #1b4332;
+  text-transform: uppercase;
+  margin-bottom: 0.2mm;
+}
+
+.designation {
+  font-size: 2.2mm;
+  font-weight: 600;
+  color: #52b788;
+  margin-bottom: 1.2mm;
+  text-transform: uppercase;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table td {
+  padding: 0.18mm 0;
+  vertical-align: top;
+}
+
+.info-table .lbl {
+  font-weight: 600;
+  color: #40916c;
+  width: 13.5mm;
+}
+
+.info-table .val {
+  font-weight: 500;
+  color: #222;
+}
+
+/* SIGNATURE & WATERMARK */
+.signature-box {
+  position: absolute;
+  right: 3.5mm;
+  bottom: 5mm;
+  text-align: center;
+  width: 18mm;
+  z-index: 2;
+}
+
+.signature {
+  width: 100%;
+  height: 5.5mm;
+  object-fit: contain;
+}
+
+.sig-label {
+  font-size: 1.3mm;
+  color: #555;
+  border-top: 0.5px solid #888;
+  padding-top: 0.2mm;
+  margin-top: -0.5mm;
+  font-weight: bold;
+}
+
+/* BOTTOM ACCENT BAR */
+.footer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3mm;
+  background: linear-gradient(90deg, #1b4332, #52b788, #74c69d);
+}
+</style>
+</head>
+
+<body>
+
+<h2>Sanstha / Company ID Card Generator</h2>
+
+<div class="container">
+
+  <!-- FORM CONTROLS -->
+  <form>
+    <div class="section-title">🏢 Organization / Sanstha Details</div>
+    
+    <label>Company / Sanstha Name</label>
+    <input type="text" id="org" placeholder="e.g. Gramin Vikas Sanstha" oninput="liveUpdate()">
+
+    <label>Tagline / Sub-heading</label>
+    <input type="text" id="orgSub" placeholder="e.g. Reg. Under Govt of India / Identity Card" oninput="liveUpdate()">
+
+    <label>Sanstha / Company Logo</label>
+    <input type="file" id="logoInput" accept="image/*" onchange="fileLoader(event, 'logoPreview')">
+
+    <div class="section-title">👤 Member / Employee Details</div>
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="e.g. Rahul Sharma" oninput="liveUpdate()">
+
+    <label>Designation / Post</label>
+    <input type="text" id="des" placeholder="e.g. Secretary / Field Officer" oninput="liveUpdate()">
+
+    <label>ID No / Member Code</label>
+    <input type="text" id="empid" placeholder="e.g. GVS-2026-089" oninput="liveUpdate()">
+
+    <label>Mobile / Phone No</label>
+    <input type="text" id="phone" placeholder="e.g. +91 98765 43210" oninput="liveUpdate()">
+
+    <label>Blood Group</label>
+    <input type="text" id="blood" placeholder="e.g. O+ / B+" oninput="liveUpdate()">
+
+    <label>Address / Village</label>
+    <input type="text" id="village" placeholder="e.g. Rampur, Bihar" oninput="liveUpdate()">
+
+    <label>Member Photo</label>
+    <input type="file" id="photoInput" accept="image/*" onchange="fileLoader(event, 'photoPreview')">
+
+    <label>Authorized Signature (Optional)</label>
+    <input type="file" id="sigInput" accept="image/*" onchange="fileLoader(event, 'sigPreview')">
+
+    <button type="button" onclick="downloadPDF()">Download High-Res PDF</button>
+  </form>
+
+  <!-- ID CARD PREVIEW -->
+  <div id="card-wrapper">
+    <div id="card">
+      
+      <!-- TOP HEADER -->
+      <div class="header">
+        <img id="logoPreview" class="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23e8f5e9' stroke='%232d6a4f' stroke-width='4'/><text x='50%' y='56%' font-size='24' font-weight='bold' text-anchor='middle' fill='%232d6a4f'>LOGO</text></svg>" alt="Logo">
+        
+        <div class="org-info">
+          <div class="org-title" id="orgPreview">ORGANIZATION NAME</div>
+          <div class="org-sub" id="orgSubPreview">IDENTITY CARD</div>
+        </div>
+      </div>
+
+      <!-- MAIN BODY -->
+      <div class="card-body">
+        
+        <!-- PHOTO -->
+        <div class="photo-box">
+          <img id="photoPreview" class="photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='120' fill='%23ccc'><rect width='100' height='120' fill='%23f0fdf4'/><text x='50%' y='50%' font-size='12' text-anchor='middle' fill='%2352b788'>Photo</text></svg>" alt="Preview">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="details">
+          <div class="name" id="namePreview">MEMBER NAME</div>
+          <div class="designation" id="desPreview">DESIGNATION</div>
+          
+          <table class="info-table">
+            <tr>
+              <td class="lbl">ID No</td>
+              <td>: <span class="val" id="idPreview">ID-XXXX</span></td>
+            </tr>
+            <tr>
+              <td class="lbl">Contact</td>
+              <td>: <span class="val" id="phonePreview">---</span></td>
+            </tr>
+            <tr>
+              <td class="lbl">Blood Grp</td>
+              <td>: <span class="val" id="bloodPreview">---</span></td>
+            </tr>
+            <tr>
+              <td class="lbl">Address</td>
+              <td>: <span class="val" id="villagePreview">---</span></td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- SIGNATURE -->
+        <div class="signature-box">
+          <img id="sigPreview" class="signature" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M5 20 Q 30 5, 50 15 T 90 10' stroke='%231b4332' stroke-width='2' fill='none'/></svg>" alt="Sign">
+          <div class="sig-label">Auth. Signatory</div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ACCENT -->
+      <div class="footer-bar"></div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function liveUpdate() {
+  document.getElementById("orgPreview").innerText = document.getElementById("org").value || "ORGANIZATION NAME";
+  document.getElementById("orgSubPreview").innerText = document.getElementById("orgSub").value || "IDENTITY CARD";
+  document.getElementById("namePreview").innerText = document.getElementById("name").value || "MEMBER NAME";
+  document.getElementById("desPreview").innerText = document.getElementById("des").value || "DESIGNATION";
+  document.getElementById("idPreview").innerText = document.getElementById("empid").value || "ID-XXXX";
+  document.getElementById("phonePreview").innerText = document.getElementById("phone").value || "---";
+  document.getElementById("bloodPreview").innerText = document.getElementById("blood").value || "---";
+  document.getElementById("villagePreview").innerText = document.getElementById("village").value || "---";
+}
+
+// Universal Image File Loader for Logo, Photo & Signature
+function fileLoader(event, targetElementId) {
+  let file = event.target.files[0];
+  if (file) {
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById(targetElementId).src = e.target.result;
+    }
+    reader.readAsDataURL(file);
+  }
+}
+
+async function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  let card = document.getElementById("card");
+
+  // HD scale 3x resolution for clear printing
+  html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
+    let img = canvas.toDataURL("image/png");
+    let pdf = new jsPDF({
+      orientation: "landscape",
+      unit: "mm",
+      format: [86, 54]
+    });
+
+    let filename = (document.getElementById("name").value.trim() || "ID_Card") + ".pdf";
+    pdf.addImage(img, "PNG", 0, 0, 86, 54);
+    pdf.save(filename);
+  });
+}
+</script>
+
+</body>
+</html>

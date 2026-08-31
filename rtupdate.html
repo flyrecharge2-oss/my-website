@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFSS / NFSA Ration Card Update</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 20px;
+        background-color: #f4f7f6;
+    }
+    
+    /* --- Form Styling --- */
+    #form-container {
+        background: #fff;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        max-width: 800px;
+        margin: auto;
+    }
+    h2, h3 {
+        color: #333;
+        text-align: center;
+        border-bottom: 2px solid #0056b3;
+        padding-bottom: 10px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        font-weight: bold;
+        display: inline-block;
+        width: 150px;
+    }
+    input, select {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 200px;
+    }
+    .member-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+    .member-row input, .member-row select {
+        width: 130px;
+    }
+    .buttons {
+        text-align: center;
+        margin-top: 20px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        background-color: #0056b3;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #003d82;
+    }
+
+    /* --- Professional Receipt Styling --- */
+    #receipt {
+        display: none; /* Hidden by default on screen */
+        background: #fff;
+        padding: 40px;
+        margin: 40px auto;
+        max-width: 800px;
+        border: 2px solid #333;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .receipt-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .receipt-header h1 {
+        margin: 0;
+        font-size: 24px;
+        text-transform: uppercase;
+        color: #000;
+    }
+    .receipt-header p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+    }
+    .divider {
+        border-top: 2px dashed #000;
+        margin: 15px 0;
+    }
+    .meta-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+    .meta-info div p {
+        margin: 5px 0;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 10px;
+    }
+    table, th, td {
+        border: 1px solid #000;
+    }
+    th {
+        background-color: #e0e0e0;
+        padding: 10px;
+        font-weight: bold;
+    }
+    td {
+        padding: 8px;
+        text-align: center;
+    }
+    .signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 60px;
+    }
+    .sig-box {
+        text-align: center;
+        border-top: 1px solid #000;
+        width: 200px;
+        padding-top: 5px;
+        font-weight: bold;
+    }
+
+    /* --- PRINT SPECIFIC CSS --- */
+    @media print {
+        body {
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+        #form-container {
+            display: none; /* Hides the form entirely when printing */
+        }
+        #receipt {
+            display: block !important;
+            box-shadow: none;
+            border: none;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+function generateReceipt() {
+    // Basic Details
+    document.getElementById("r_app").innerText = document.getElementById("app_no").value || "N/A";
+    document.getElementById("r_rc").innerText = document.getElementById("rc_no").value || "N/A";
+    document.getElementById("r_head").innerText = document.getElementById("head_name").value || "N/A";
+    
+    // Auto-generate today's date
+    let today = new Date();
+    document.getElementById("r_date").innerText = today.toLocaleDateString('en-IN');
+
+    // Family Members Loop
+    for (let i = 1; i <= 5; i++) {
+        let name = document.getElementById("name"+i).value;
+        document.getElementById("r_name"+i).innerText = name;
+        document.getElementById("r_gender"+i).innerText = document.getElementById("gender"+i).value;
+        document.getElementById("r_aadhaar"+i).innerText = document.getElementById("aadhaar"+i).value;
+        document.getElementById("r_dob"+i).innerText = document.getElementById("dob"+i).value;
+    }
+
+    // Show receipt and alert user
+    document.getElementById("receipt").style.display = "block";
+    alert("Receipt Generated! Scroll down to view or click 'Print Receipt'.");
+}
+
+function printReceipt() {
+    // Ensures the receipt is generated before printing
+    if(document.getElementById("receipt").style.display === "none" || document.getElementById("receipt").style.display === "") {
+        generateReceipt();
+    }
+    window.print();
+}
+</script>
+</head>
+<body>
+
+<div id="form-container">
+    <h2>SFSS / NFSA Ration Card Data Entry</h2>
+    
+    <div class="form-group">
+        <label>Application No:</label> 
+        <input type="text" id="app_no" placeholder="Enter App No.">
+    </div>
+    <div class="form-group">
+        <label>Ration Card No:</label> 
+        <input type="text" id="rc_no" placeholder="Enter RC No.">
+    </div>
+    <div class="form-group">
+        <label>Head of Family:</label> 
+        <input type="text" id="head_name" placeholder="Enter Head Name">
+    </div>
+
+    <h3>Family Member Details (Max 5)</h3>
+
+    <div id="members-list">
+        <script>
+            for(let i=1; i<=5; i++) {
+                document.write(`
+                <div class="member-row">
+                    <strong>${i}.</strong>
+                    <input type="text" id="name${i}" placeholder="Full Name">
+                    <select id="gender${i}">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="text" id="aadhaar${i}" placeholder="12-digit Aadhaar" maxlength="12">
+                    <input type="date" id="dob${i}">
+                </div>
+                `);
+            }
+        </script>
+    </div>
+
+    <div class="buttons">
+        <button onclick="generateReceipt()">Generate Receipt</button>
+        <button onclick="printReceipt()" style="background-color: #28a745;">Print / Save PDF</button>
+    </div>
+</div>
+
+<div id="receipt">
+    <div class="receipt-header">
+        <h1>Department of Food & Civil Supplies</h1>
+        <p>SFSS / NFSA Ration Card - Application Acknowledgement</p>
+        <p><strong>Official Copy</strong></p>
+    </div>
+    
+    <div class="divider"></div>
+
+    <div class="meta-info">
+        <div>
+            <p><strong>Application No:</strong> <span id="r_app"></span></p>
+            <p><strong>Ration Card No:</strong> <span id="r_rc"></span></p>
+        </div>
+        <div>
+            <p><strong>Date of Issue:</strong> <span id="r_date"></span></p>
+            <p><strong>Head of Family:</strong> <span id="r_head"></span></p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sl. No.</th>
+                <th>Full Name</th>
+                <th>Gender</th>
+                <th>Aadhaar Number</th>
+                <th>Date of Birth</th>
+            </tr>
+        </thead>
+        <tbody>
+            <script>
+                for(let i=1; i<=5; i++) {
+                    document.write(`
+                    <tr>
+                        <td>${i}</td>
+                        <td id="r_name${i}"></td>
+                        <td id="r_gender${i}"></td>
+                        <td id="r_aadhaar${i}"></td>
+                        <td id="r_dob${i}"></td>
+                    </tr>
+                    `);
+                }
+            </script>
+        </tbody>
+    </table>
+
+    <div class="divider" style="margin-top: 30px;"></div>
+
+    <div class="signatures">
+        <div class="sig-box">Applicant Signature</div>
+        <div class="sig-box">Authorized Signatory & Stamp</div>
+    </div>
+</div>
+
+</body>
+</html>

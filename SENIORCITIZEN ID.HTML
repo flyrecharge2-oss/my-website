@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Citizen Card Generator Odisha</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e0e0e0; padding: 20px; }
+        
+        /* Form Styling */
+        .formbox {
+            background: white; width: 450px; margin: 0 auto 30px; padding: 25px;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h3 { color: #00695c; margin-top: 0; }
+        input, select {
+            width: 100%; padding: 10px; margin: 8px 0;
+            border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;
+        }
+        .btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        button {
+            padding: 10px 15px; border: none; border-radius: 5px; 
+            color: white; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .btn-gen { background: #00695c; }
+        .btn-pdf { background: #1976d2; }
+        .btn-print { background: #546e7a; }
+        button:hover { opacity: 0.8; }
+
+        /* Card Styling */
+        .card-area { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .card {
+            width: 85.6mm; height: 53.98mm; border: 1px solid #999;
+            border-radius: 8px; position: relative; overflow: hidden;
+            background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .watermark {
+            position: absolute; top: 15%; left: 25%; width: 50%;
+            opacity: 0.06; pointer-events: none;
+        }
+        .header {
+            text-align: center; border-bottom: 1.5px solid #b71c1c;
+            padding: 5px; background: #fffaf0;
+        }
+        .logo { width: 32px; position: absolute; left: 10px; top: 5px; }
+        .title-or { font-size: 13px; font-weight: bold; color: #b71c1c; }
+        .title-en { font-size: 11px; font-weight: bold; color: #333; }
+        .gov { font-size: 8px; letter-spacing: 1px; color: #555; }
+
+        .content { display: flex; padding: 10px; position: relative; z-index: 1; }
+        .photo-box { width: 65px; height: 75px; border: 1px solid #888; background: #eee; overflow: hidden; }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .details { font-size: 9.5px; margin-left: 12px; text-align: left; line-height: 1.4; color: #222; }
+        .details b { color: #b71c1c; }
+
+        .footer {
+            position: absolute; bottom: 0; width: 100%; 
+            padding: 3px 0; background: #f5f5f5; border-top: 1px solid #ddd;
+            display: flex; justify-content: space-between; font-size: 8px;
+        }
+        .helpline { margin-left: 10px; color: #b71c1c; font-weight: bold; }
+        .verify { margin-right: 10px; }
+
+       /* Back Card */
+        .back-header { background: #2e7d32; color: white; text-align: center; font-size: 11px; padding: 4px; font-weight: bold; }
+        .benefits { font-size: 9px; padding: 10px; text-align: left; line-height: 1.5; }
+        .emergency {
+            margin: 0 10px; padding: 6px; border: 1px dashed #fbc02d;
+            background: #fffde7; font-size: 9px; font-weight: bold;
+        }
+
+        @media print {
+            .formbox { display: none; }
+            body { background: yello; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="formbox">
+    <h3>ବରିଷ୍ଠ ନାଗରିକ କାର୍ଡ (Odisha)</h3>
+    <input type="text" id="inName" placeholder="Full Name">
+    <input type="text" id="inFather" placeholder="Father Name">
+    <select id="inGender">
+        <option value="Male">Male / ପୁରୁଷ</option>
+        <option value="Female">Female / ମହିଳା</option>
+    </select>
+    <input type="date" id="inDob">
+    <input type="text" id="inMobile" placeholder="Mobile No">
+    <input type="text" id="inIdno" placeholder="ID Number (Aadhar/Voter)">
+    <input type="text" id="inBlood" placeholder="Blood Group">
+    <input type="text" id="inEmg" placeholder="Emergency Contact Name & No">
+    <label style="font-size: 12px; display: block; margin-top: 5px;">Upload Photo:</label>
+    <input type="file" id="inPhoto" accept="image/*">
+
+    <div class="btn-group">
+        <button class="btn-gen" onclick="generate()">Generate Card</button>
+        <button class="btn-pdf" onclick="downloadPDF()">Save PDF</button>
+        <button class="btn-print" onclick="window.print()">Print</button>
+    </div>
+</div>
+
+<div id="cardprint" class="card-area">
+    <div class="card">
+        <img id="wm1" class="watermark" src="logo.png">
+        
+        <div class="header">
+            <img class="logo" src="logo.png">
+            
+            <img src="po.png" 
+                 style="width: 40px; position: absolute; right: 10px; top: 5px;">
+
+            <div class="title-or">ବରିଷ୍ଠ ନାଗରିକ ପରିଚୟ ପତ୍ର</div>
+            <div class="title-en">SENIOR CITIZEN ID CARD</div>
+            <div class="gov">GOVERNMENT OF ODISHA</div>
+        </div>
+
+        <div class="content">
+            <div class="photo-box">
+                <img id="photoShow" src="">
+            </div>
+            <div class="details">
+                <b>Name:</b> <span id="oName"></span><br>
+                <b>Father:</b> <span id="oFather"></span><br>
+                <b>Gender/DOB:</b> <span id="oGender"></span> / <span id="oDob"></span><br>
+                <b>Service Request No:</b> <span id="oId"></span><br>
+                <b>Blood:</b> <span id="oBlood"></span><br>
+                <b>Mobile:</b> <span id="oMobile"></span>
+            </div>
+        </div>
+        <div class="footer">
+            <span class="helpline">Helpline: 14567</span>
+            <span class="verify">https://citizenportal-op.gov.in/Citizen/Verify.aspx</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="back-header">ସୁବିଧା ଏବଂ ସୁଯୋଗ (BENEFITS)</div>
+        <div class="benefits">
+            • Bus/Train Fare Concession (as per Govt. norms)<br>
+            • Priority in Hospitals & Government Offices<br>
+            • Dedicated Seating in Public Transport<br>
+            • Faster grievance redressal
+        </div>
+        <div class="emergency">
+            EMERGENCY CONTACT:<br>
+            <span id="oEmg" style="color:#d32f2f"></span>
+        </div>
+
+        <div style="text-align: center; margin-top: 5px;">
+            <img src="po.png" style="width: 30px;">
+            <div style="font-size: 8px; font-weight: bold; color: #1a237e;">ODISHA POLICE - SERVICE WITH CARE</div>
+        </div>
+
+        <div style="font-size: 7px; text-align: center; margin-top: 5px; color: #777;">
+            This card is valid across Odisha for Senior Citizen benefits.
+        </div>
+    </div>
+</div>
+
+<script>
+function generate() {
+    // Getting values
+    document.getElementById('oName').innerText = document.getElementById('inName').value.toUpperCase();
+    document.getElementById('oFather').innerText = document.getElementById('inFather').value;
+    document.getElementById('oGender').innerText = document.getElementById('inGender').value;
+    document.getElementById('oDob').innerText = document.getElementById('inDob').value;
+    document.getElementById('oId').innerText = document.getElementById('inIdno').value;
+    document.getElementById('oBlood').innerText = document.getElementById('inBlood').value;
+    document.getElementById('oMobile').innerText = document.getElementById('inMobile').value;
+    document.getElementById('oEmg').innerText = document.getElementById('inEmg').value;
+
+    // Handling Image
+    let file = document.getElementById('inPhoto').files[0];
+    if (file) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('photoShow').src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    } else {
+        alert("Please upload a photo!");
+    }
+}
+
+function downloadPDF() {
+    const element = document.getElementById("cardprint");
+    const opt = {
+        margin: 10,
+        filename: 'Senior_Citizen_Card_Odisha.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(element).save();
+}
+</script>
+
+</body>
+</html>

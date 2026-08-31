@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancestral Origin & Lineage Caste Certificate - Data Entry & Print</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 20px; background-color: #e2e8f0; color: #1a202c; }
+  .app-container { max-width: 900px; margin: 0 auto; }
+  .input-panel { background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 25px; }
+  .panel-title { font-size: 18px; font-weight: bold; color: #1a365d; border-bottom: 2px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 15px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
+  .form-group label { font-size: 11px; font-weight: 700; color: #4a5568; margin-bottom: 4px; text-transform: uppercase; }
+  .form-group input, .form-group select { padding: 7px 10px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 13px; outline: none; }
+  .form-group input:focus, .form-group select:focus { border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
+  .section-label { grid-column: 1 / -1; font-weight: bold; font-size: 13px; color: #2c5282; background: #ebf8ff; padding: 6px 10px; border-radius: 4px; margin-top: 5px; margin-bottom: 5px; }
+  .btn-bar { text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+  .btn-print { background-color: #2b6cb0; color: white; font-weight: bold; padding: 10px 28px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; }
+  .btn-reset { background-color: #718096; color: white; font-weight: bold; padding: 10px 20px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; margin-left: 10px; }
+
+  /* Certificate Styling */
+  .certificate-wrapper { background: #ffffff; padding: 22px 28px; border: 3px double #1a365d; box-shadow: 0 4px 12px rgba(0,0,0,0.15); position: relative; color: #111; }
+  .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 55px; color: rgba(26, 54, 93, 0.035); font-weight: 900; text-transform: uppercase; pointer-events: none; white-space: nowrap; }
+  .cert-header { width: 100%; display: table; margin-bottom: 8px; }
+  .cert-header-left { display: table-cell; vertical-align: middle; width: 78%; }
+  .cert-header-right { display: table-cell; vertical-align: middle; text-align: right; width: 22%; }
+  .cert-main-title { font-size: 16px; font-weight: 800; color: #1a365d; text-transform: uppercase; line-height: 1.2; }
+  .cert-odia-title { font-size: 13.5px; font-weight: 700; color: #742a2a; margin-top: 2px; }
+  .cert-sub-title { font-size: 11px; font-weight: 600; color: #2b6cb0; text-transform: uppercase; margin-top: 2px; }
+  .photo-frame { width: 85px; height: 100px; border: 1px dashed #718096; margin-left: auto; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9px; color: #718096; background: #fafafa; overflow: hidden; }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .ref-bar { width: 100%; border-top: 1px solid #cbd5e0; border-bottom: 1px solid #cbd5e0; padding: 4px 0; display: table; margin: 6px 0 10px 0; font-size: 11.5px; }
+  .badge-container { text-align: center; margin: 8px 0 12px 0; }
+  .badge-title { display: inline-block; background: #1a365d; color: #fff; padding: 3px 18px; border-radius: 4px; font-weight: bold; font-size: 11.5px; }
+  .body-paragraph { font-size: 11.5px; line-height: 1.6; text-align: justify; margin-bottom: 10px; }
+  .val { font-weight: 700; color: #0c2444; border-bottom: 1px dotted #4a5568; padding: 0 4px; }
+  .table-address { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  .addr-col { width: 50%; vertical-align: top; border: 1px solid #cbd5e0; padding: 7px 9px; background-color: #f7fafc; }
+  .addr-head { font-size: 11px; font-weight: bold; color: #1a365d; border-bottom: 2px solid #2b6cb0; padding-bottom: 3px; margin-bottom: 5px; }
+  .addr-line { font-size: 10.5px; margin-bottom: 3px; display: table; width: 100%; }
+  .addr-lbl { display: table-cell; width: 38%; font-weight: 600; color: #4a5568; }
+  .addr-val { display: table-cell; width: 62%; font-weight: 700; color: #1a202c; border-bottom: 1px dotted #a0aec0; }
+  .lineage-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  .lineage-table th, .lineage-table td { border: 1px solid #cbd5e0; padding: 4px 8px; font-size: 10.5px; text-align: left; }
+  .lineage-table th { background: #edf2f7; color: #1a365d; font-weight: bold; }
+  .declaration-note { background: #fffaf0; border-left: 3px solid #dd6b20; border: 1px solid #feebc8; padding: 6px 8px; font-size: 10.5px; line-height: 1.45; margin-top: 8px; }
+  .sig-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+  .sig-table td { width: 33.33%; vertical-align: bottom; text-align: center; padding: 0 6px; }
+  .sig-border { border-top: 1px dashed #4a5568; padding-top: 3px; font-size: 10.5px; font-weight: bold; }
+
+  @media print {
+    body { background: none; padding: 0; margin: 0; }
+    .input-panel { display: none !important; }
+    .app-container { max-width: 100%; margin: 0; padding: 0; }
+    .certificate-wrapper { box-shadow: none; border: 2.5px double #1a365d; margin: 0; padding: 15mm 15mm; width: 100%; }
+    @page { size: A4 portrait; margin: 6mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Input Form -->
+  <div class="input-panel" id="inputForm">
+    <div class="panel-title">Data Entry: Ancestral Origin & Caste Verification Form</div>
+    <div class="grid-2">
+      <div class="section-label">1. Authority & Header Details</div>
+      <div class="form-group"><label>Issuing Office Name</label><input type="text" id="in_office" value="GRAM PANCHAYAT / VILLAGE COMMITTEE OFFICE" oninput="updateCert()"></div>
+      <div class="form-group"><label>Office Name in Odia</label><input type="text" id="in_office_odia" value="ଗ୍ରାମ ପଞ୍ଚାୟତ / ଗ୍ରାମ ସଭା କାର୍ଯ୍ୟାଳୟ" oninput="updateCert()"></div>
+      <div class="form-group"><label>Letter / Reference No</label><input type="text" id="in_ref_no" value="GP/CERT/2026/042" oninput="updateCert()"></div>
+      <div class="form-group"><label>Issue Date</label><input type="date" id="in_date" value="2026-08-21" oninput="updateCert()"></div>
+
+      <div class="section-label">2. Applicant & Caste Information</div>
+      <div class="form-group">
+        <label>Applicant Name</label>
+        <div style="display:flex; gap:6px;">
+          <select id="in_salut" onchange="updateCert()" style="width:30%;"><option value="Sri">Sri</option><option value="Kumari">Kumari</option><option value="Smt">Smt</option></select>
+          <input type="text" id="in_app_name" value="Rahul Bagarti" oninput="updateCert()" style="width:70%;">
+        </div>
+      </div>
+      <div class="form-group"><label>Father's / Husband's Name</label><input type="text" id="in_father_name" value="Birendra Bagarti" oninput="updateCert()"></div>
+      <div class="form-group"><label>Grandfather's Name (ଜେଜେବାପା)</label><input type="text" id="in_grand_name" value="Late Gopinath Bagarti" oninput="updateCert()"></div>
+      <div class="form-group">
+        <label>Caste & Category</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="in_caste" value="Kulta" placeholder="Caste" oninput="updateCert()" style="width:60%;">
+          <select id="in_category" onchange="updateCert()" style="width:40%;"><option value="OBC">OBC</option><option value="SEBC" selected>SEBC</option><option value="SC">SC</option><option value="ST">ST</option><option value="GEN">GEN</option></select>
+        </div>
+      </div>
+
+      <div class="section-label">3. Permanent / Ancestral Origin Address (ପୂର୍ବପୁରୁଷ ଭିଟାମାଟି)</div>
+      <div class="form-group"><label>Ancestral Village / Mouza</label><input type="text" id="in_anc_village" value="Kirasira" oninput="updateCert()"></div>
+      <div class="form-group"><label>Ancestral Gram Panchayat</label><input type="text" id="in_anc_gp" value="Kirasira GP" oninput="updateCert()"></div>
+      <div class="form-group"><label>Ancestral Post & Police Station</label><input type="text" id="in_anc_ps" value="P.O: Kirasira, P.S: Belpahar" oninput="updateCert()"></div>
+      <div class="form-group"><label>Ancestral Tahasil & District</label><input type="text" id="in_anc_dist" value="Belpahar, Dist: Jharsuguda" oninput="updateCert()"></div>
+      <div class="form-group"><label>Ancestral Khata & Plot No</label><input type="text" id="in_anc_khata" value="Khata No: 124, Plot No: 450" oninput="updateCert()"></div>
+      <div class="form-group"><label>Applicant Photo</label><input type="file" id="in_photo" accept="image/*" onchange="loadPhoto(event)"></div>
+
+      <div class="section-label">4. Present Residential Address (ବର୍ତ୍ତମାନ ବସବାସ ଠିକଣା)</div>
+      <div class="form-group"><label>Present Village / Ward / Street</label><input type="text" id="in_prs_street" value="Ward No. 04, Gumpa Road" oninput="updateCert()"></div>
+      <div class="form-group"><label>Present Municipality / GP</label><input type="text" id="in_prs_muni" value="Belpahar Municipality" oninput="updateCert()"></div>
+      <div class="form-group"><label>Present Post & Police Station</label><input type="text" id="in_prs_ps" value="P.O: Belpahar, P.S: Belpahar" oninput="updateCert()"></div>
+      <div class="form-group"><label>Present Tahasil, District & PIN</label><input type="text" id="in_prs_dist" value="Belpahar, Jharsuguda, 768218" oninput="updateCert()"></div>
+      <div class="form-group"><label>Residing Since</label><input type="text" id="in_prs_since" value="Since 2010 (16 Years)" oninput="updateCert()"></div>
+      <div class="form-group"><label>Purpose</label><input type="text" id="in_purpose" value="Caste & Resident Certificate application" oninput="updateCert()"></div>
+    </div>
+    <div class="btn-bar">
+      <button class="btn-print" onclick="window.print()">🖨️ PRINT CERTIFICATE</button>
+      <button class="btn-reset" onclick="window.location.reload()">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- Live Certificate Template -->
+  <div class="certificate-wrapper" id="printArea">
+    <div class="watermark">VILLAGE CERTIFICATE</div>
+    <div class="cert-header">
+      <div class="cert-header-left">
+        <div class="cert-main-title" id="out_office"></div>
+        <div class="cert-odia-title" id="out_office_odia"></div>
+        <div class="cert-sub-title">Certificate of Ancestral Origin, Lineage & Caste Verification</div>
+        <div style="font-size: 10px; color: #4a5568; margin-top: 1px;">(ପୂର୍ବପୁରୁଷ ଭିଟାମାଟି ଛାଡି ଅନ୍ୟତ୍ର ବସବାସ କରୁଥିବା ପରିବାରର ସନ୍ତାନ ମାନଙ୍କ ଜାତି ଓ ସ୍ଥାୟୀ ଠିକଣା ପ୍ରମାଣ ପତ୍ର)</div>
+      </div>
+      <div class="cert-header-right">
+        <div class="photo-frame" id="photo_display">Affix Passport<br>Size Photo<br>(Attested)</div>
+      </div>
+    </div>
+
+    <div class="ref-bar">
+      <div style="display:table-cell; width:50%; text-align:left;">Letter / Ref No: <b id="out_ref_no"></b></div>
+      <div style="display:table-cell; width:50%; text-align:right;">Date (ତାରିଖ): <b id="out_date"></b></div>
+    </div>
+
+    <div class="badge-container">
+      <span class="badge-title">ANCESTRAL NATIVE & RESIDENCE CERTIFICATE / ପୂର୍ବପୁରୁଷ ବଂଶାନୁକ୍ରମିକ ପ୍ରମାଣ ପତ୍ର</span>
+    </div>
+
+    <div class="body-paragraph">
+      This is to certify on behalf of the local village committee / Gram Panchayat that <span class="val" id="out_app_full"></span>, 
+      Son / Daughter / Wife of <span class="val" id="out_father"></span> and Grandson / Granddaughter of <span class="val" id="out_grand"></span>, 
+      belonging to Caste: <span class="val" id="out_caste"></span>, Category: <span class="val" id="out_category"></span>.
+      <br><br>
+      It is verified that the original ancestral native place (ପୂର୍ବପୁରୁଷ ଭିଟାମାଟି) of the family is situated at the <b>Permanent Ancestral Address</b> mentioned below. For livelihood/service reasons, the family has migrated and is presently staying at the <b>Present Address</b>. The applicant is the bonafide biological descendant of the stated lineage and belongs to the specified caste category.
+    </div>
+
+    <table class="table-address" cellspacing="6">
+      <tr>
+        <td class="addr-col">
+          <div class="addr-head">1. ANCESTRAL / ORIGINAL ADDRESS (ପୂର୍ବପୁରୁଷ ଭିଟାମାଟି)</div>
+          <div class="addr-line"><div class="addr-lbl">Village / Mouza:</div><div class="addr-val" id="out_anc_village"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Gram Panchayat:</div><div class="addr-val" id="out_anc_gp"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Post & P.S.:</div><div class="addr-val" id="out_anc_ps"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Tahasil & Dist:</div><div class="addr-val" id="out_anc_dist"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Khata / Plot (ROR):</div><div class="addr-val" id="out_anc_khata"></div></div>
+        </td>
+        <td class="addr-col">
+          <div class="addr-head">2. PRESENT RESIDENTIAL ADDRESS (ବର୍ତ୍ତମାନ ଠିକଣା)</div>
+          <div class="addr-line"><div class="addr-lbl">Ward / Street:</div><div class="addr-val" id="out_prs_street"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Municipality / GP:</div><div class="addr-val" id="out_prs_muni"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Post & P.S.:</div><div class="addr-val" id="out_prs_ps"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Tahasil, Dist & PIN:</div><div class="addr-val" id="out_prs_dist"></div></div>
+          <div class="addr-line"><div class="addr-lbl">Residing Duration:</div><div class="addr-val" id="out_prs_since"></div></div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="font-weight: bold; font-size: 10.5px; color: #1a365d; margin: 4px 0 2px 0;">3. LINEAGE / GENEALOGY VERIFICATION (ବଂଶାବଳୀ ବିବରଣୀ):</div>
+    <table class="lineage-table">
+      <thead>
+        <tr><th>Relation</th><th>Name of Person</th><th>Caste as per Record</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Grandfather (ଜେଜେବାପା)</b></td><td id="out_tbl_grand"></td><td id="out_tbl_caste1"></td><td>Ancestral Native</td></tr>
+        <tr><td><b>Father / Guardian (ବାପା)</b></td><td id="out_tbl_father"></td><td id="out_tbl_caste2"></td><td>Migrated Resident</td></tr>
+        <tr><td><b>Applicant (ସନ୍ତାନ)</b></td><td id="out_tbl_app"></td><td id="out_tbl_caste3"></td><td>Applicant</td></tr>
+      </tbody>
+    </table>
+
+    <div class="declaration-note">
+      <b>ଘୋଷଣା ଓ ସୁପାରିଶ (Recommendation / Purpose):</b><br>
+      ଗ୍ରାମ କମିଟିର ସମ୍ପୂର୍ଣ୍ଣ ଅନୁସନ୍ଧାନ ଓ ରେକର୍ଡ ଅନୁସାରେ ଉପରୋକ୍ତ ସମସ୍ତ ବିବରଣୀ ସତ୍ୟ ଅଟେ । ଆବେଦନକାରୀ ତାଙ୍କ ପୂର୍ବପୁରୁଷଙ୍କ ବାସ୍ତବ ବଂଶଧର ଅଟନ୍ତି । ତହସିଲ / ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ (e-District Portal) ରୁ <b>ଜାତି ପ୍ରମାଣ ପତ୍ର (Caste Certificate)</b> ଓ <b>ବାସିନ୍ଦା ପ୍ରମାଣ ପତ୍ର (Resident Certificate)</b> ପ୍ରାପ୍ତ କରିବା ନିମନ୍ତେ ଏହି ପ୍ରମାଣ ପତ୍ର ପ୍ରଦାନ କରାଗଲା । (<span id="out_purpose"></span>)
+    </div>
+
+    <table class="sig-table">
+      <tr>
+        <td><br><br><div class="sig-border">Signature of Applicant / Parent</div><div style="font-size:9px; color:#718096;">(ଆବେଦନକାରୀ / ଅଭିଭାବକଙ୍କ ସ୍ୱାକ୍ଷର)</div></td>
+        <td><br><br><div class="sig-border">Ward Member / Head (ମୁଖିଆ)</div><div style="font-size:9px; color:#718096;">Signature & Seal (ୱାର୍ଡ ମେମ୍ବର / ଭଦ୍ରବ୍ୟକ୍ତି)</div></td>
+        <td><br><br><div class="sig-border">Sarpanch / Councillor / EO</div><div style="font-size:9px; color:#718096;">Gram Panchayat / Municipality (ମୋହର ସହିତ)</div></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  function updateCert() {
+    document.getElementById('out_office').innerText = document.getElementById('in_office').value;
+    document.getElementById('out_office_odia').innerText = document.getElementById('in_office_odia').value;
+    document.getElementById('out_ref_no').innerText = document.getElementById('in_ref_no').value;
+    
+    let rawDate = document.getElementById('in_date').value;
+    if(rawDate) {
+      let parts = rawDate.split('-');
+      document.getElementById('out_date').innerText = parts[2] + '/' + parts[1] + '/' + parts[0];
+    }
+
+    let salut = document.getElementById('in_salut').value;
+    let appName = document.getElementById('in_app_name').value;
+    document.getElementById('out_app_full').innerText = salut + " " + appName;
+    document.getElementById('out_father').innerText = document.getElementById('in_father_name').value;
+    document.getElementById('out_grand').innerText = document.getElementById('in_grand_name').value;
+
+    let caste = document.getElementById('in_caste').value;
+    let cat = document.getElementById('in_category').value;
+    document.getElementById('out_caste').innerText = caste;
+    document.getElementById('out_category').innerText = cat;
+
+    document.getElementById('out_anc_village').innerText = document.getElementById('in_anc_village').value;
+    document.getElementById('out_anc_gp').innerText = document.getElementById('in_anc_gp').value;
+    document.getElementById('out_anc_ps').innerText = document.getElementById('in_anc_ps').value;
+    document.getElementById('out_anc_dist').innerText = document.getElementById('in_anc_dist').value;
+    document.getElementById('out_anc_khata').innerText = document.getElementById('in_anc_khata').value;
+
+    document.getElementById('out_prs_street').innerText = document.getElementById('in_prs_street').value;
+    document.getElementById('out_prs_muni').innerText = document.getElementById('in_prs_muni').value;
+    document.getElementById('out_prs_ps').innerText = document.getElementById('in_prs_ps').value;
+    document.getElementById('out_prs_dist').innerText = document.getElementById('in_prs_dist').value;
+    document.getElementById('out_prs_since').innerText = document.getElementById('in_prs_since').value;
+
+    document.getElementById('out_tbl_grand').innerText = document.getElementById('in_grand_name').value;
+    document.getElementById('out_tbl_father').innerText = document.getElementById('in_father_name').value;
+    document.getElementById('out_tbl_app').innerText = appName;
+    
+    let fullCaste = caste + (cat ? " (" + cat + ")" : "");
+    document.getElementById('out_tbl_caste1').innerText = fullCaste;
+    document.getElementById('out_tbl_caste2').innerText = fullCaste;
+    document.getElementById('out_tbl_caste3').innerText = fullCaste;
+
+    document.getElementById('out_purpose').innerText = document.getElementById('in_purpose').value;
+  }
+
+  function loadPhoto(event) {
+    var output = document.getElementById('photo_display');
+    if (event.target.files && event.target.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        output.innerHTML = '<img src="' + e.target.result + '" alt="Photo">';
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  }
+
+  updateCert();
+</script>
+</body>
+</html>

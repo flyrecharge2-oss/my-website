@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <title>ଗ୍ରାମବାସୀଙ୍କ ଜାତି ପ୍ରମାଣପତ୍ର ଘୋଷଣାନାମା</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Odia', 'Segoe UI', Arial, sans-serif;
+            color: #1a252f;
+            line-height: 1.8;
+            background-color: #f0f3f6;
+            margin: 0;
+            padding: 30px 10px;
+        }
+        .certificate-border {
+            max-width: 840px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border: 6px double #2c3e50;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .certificate-inner {
+            border: 2px solid #34495e;
+            padding: 40px 35px;
+            background-image: radial-gradient(rgba(44, 62, 80, 0.01) 10%, transparent 10%);
+            background-size: 12px 12px;
+        }
+        .top-badge {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .top-badge img, .top-badge span {
+            font-size: 28px;
+            color: #2c3e50;
+        }
+        .header-container {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        h1 {
+            font-size: 26px;
+            margin: 0 0 5px 0;
+            color: #2c3e50;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+        }
+        .sub-header {
+            font-size: 15px;
+            margin: 0 auto;
+            color: #e67e22;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e67e22;
+            display: inline-block;
+            padding-bottom: 3px;
+            margin-bottom: 10px;
+        }
+        .meta-subject {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        .certify-text {
+            text-align: justify;
+            font-size: 15px;
+            text-indent: 40px;
+            margin-bottom: 30px;
+        }
+        .details-block {
+            background: #fafbfc;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+        }
+        .details-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 15px;
+            border-left: 4px solid #e67e22;
+            padding-left: 8px;
+        }
+        .detail-row {
+            margin-bottom: 10px;
+        }
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px dashed #2c3e50;
+            background: #fffdf0;
+            padding: 2px 8px;
+            font-family: 'Noto Sans Odia', 'Segoe UI', Arial, sans-serif;
+            font-size: 14.5px;
+            color: #000000;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-bottom: 1px solid #e67e22;
+            background: #ffffff;
+        }
+        .w-350 { width: 350px; }
+        .w-250 { width: 250px; }
+        .w-180 { width: 180px; }
+        .w-130 { width: 130px; }
+        .w-100 { width: 100px; }
+
+        .sign-table-title {
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 35px;
+            background: #ffffff;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 10px 8px;
+            text-align: left;
+            font-size: 13.5px;
+        }
+        th {
+            background-color: #2c3e50;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .table-input {
+            width: 100%;
+            border: none !important;
+            background: transparent !important;
+            padding: 0 !important;
+        }
+        
+        .footer-layout {
+            width: 100%;
+            border: none;
+            margin-top: 40px;
+            background: transparent;
+        }
+        .footer-layout td {
+            border: none;
+            padding: 0;
+            width: 50%;
+            vertical-align: bottom;
+        }
+        .seal-box {
+            border: 1px dashed #bdc3c7;
+            width: 110px;
+            height: 110px;
+            display: inline-block;
+            margin-top: 10px;
+            text-align: center;
+            line-height: 110px;
+            color: #95a5a6;
+            font-size: 12px;
+            background: #fafbfc;
+        }
+        .print-btn-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .print-btn {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: background 0.2s;
+        }
+        .print-btn:hover {
+            background-color: #1a252f;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+            .certificate-border {
+                box-shadow: none;
+                padding: 10px;
+                border: 5px double #000000;
+                max-width: 100%;
+            }
+            .certificate-inner {
+                border: 1px solid #000000;
+                padding: 25px 20px;
+                background-image: none;
+            }
+            .print-btn-container {
+                display: none;
+            }
+            input[type="text"] {
+                background: transparent !important;
+                border-bottom: 1px dashed #000000 !important;
+            }
+            th {
+                background-color: #34495e !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .details-block {
+                background: transparent !important;
+                border: 1px solid #bdc3c7;
+            }
+            .sub-header {
+                color: #000000 !important;
+                border-bottom: 2px solid #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-btn-container">
+        <button class="print-btn" onclick="window.print()">🖨️ CERTIFICATE PRINT NIKALEIN</button>
+        <p style="margin: 8px 0 0 0; font-size: 13px; color: #7f8c8d;">Is Premium Certificate design me details fill karke print kijiye, bohot accha look aayega.</p>
+    </div>
+
+    <div class="certificate-border">
+        <div class="certificate-inner">
+            
+            <div class="top-badge">
+                <span>🏵️</span>
+            </div>
+
+            <div class="header-container">
+                <h1>ଗ୍ରାମବାସୀ ସ୍ଥାନୀୟ ସାକ୍ଷ୍ୟ ପ୍ରମାଣ ପତ୍ର</h1>
+                <div class="sub-header">ଜାତି ପ୍ରମାଣପତ୍ର ନିମନ୍ତେ ଘୋଷଣାନାମା</div>
+                <div class="meta-subject">ବିଷୟ: ଗ୍ରାମର ଜନ୍ମିତ ଝିଅ (ବିବାହ ପରେ ଅନ୍ୟ ଗ୍ରାମର ବୋହୂ) ଙ୍କ ଜାତି ଓ ପିତୃ ପରିଚୟ ସମ୍ପର୍କିତ ପ୍ରମାଣ।</div>
+            </div>
+
+            <div class="certify-text">
+                ଏତଦ୍ୱାରା ଆମ୍ଭେମାନେ ନିମ୍ନ ସ୍ଵାକ୍ଷରକାରୀ ଗ୍ରାମବାସୀ ସତ୍ୟ ପାଠ ପୂର୍ବକ ଦୃଢ଼ତାର ସହ ପ୍ରମାଣିତ କରୁଛୁ ଯେ, ଶ୍ରୀମତୀ / କୁମାରୀ 
+                <input type="text" class="w-250" placeholder="ଝିଅଙ୍କ ନାମ ଲେଖନ୍ତୁ"> 
+                ହେଉଛନ୍ତି ଆମ୍ଭ ଗ୍ରାମର ଜଣେ ନିଜ ଜନ୍ମିତ ଝିଅ (ସନ୍ତାନ)। ତାଙ୍କର ପିତା ହେଉଛନ୍ତି ଶ୍ରୀ 
+                <input type="text" class="w-250" placeholder="ପିତାଙ୍କ ନାମ ଲେଖନ୍ତୁ"> । ତାଙ୍କର ପିତ୍ରାଳୟ (ବାପଘର) ଏବଂ ବଂଶଗତ ପରିଚୟ ସମ୍ପର୍କରେ ଆମ୍ଭେମାନେ ସମ୍ପୂର୍ଣ୍ଣ ଅବଗତ ଅଛୁ।
+            </div>
+
+            <div class="details-block">
+                <div class="details-title">୧. ପିତ୍ରାଳୟ (ବାପଘର) ଠିକଣା ବିବରଣୀ:</div>
+                <div class="detail-row">
+                    • ଗ୍ରାମ: <input type="text" class="w-180" placeholder="ଗ୍ରାମ"> &nbsp;&nbsp;&nbsp;&nbsp; 
+                    • ପୋଷ୍ଟ: <input type="text" class="w-180" placeholder="ପୋଷ୍ଟ">
+                </div>
+                <div class="detail-row">
+                    • ଥାନା: <input type="text" class="w-180" placeholder="ଥାନା"> &nbsp;&nbsp;&nbsp;&nbsp; 
+                    • ଜିଲ୍ଲା: <input type="text" class="w-180" placeholder="ଜିଲ୍ଲା">, ଓଡ଼ିଶା।
+                </div>
+            </div>
+
+            <div class="details-block">
+                <div class="details-title">୨. ଶ୍ୱଶୁର ଘର (ବର୍ତ୍ତମାନର) ଠିକଣା ବିବରଣୀ:</div>
+                <div class="detail-row">
+                    • ସ୍ୱାମୀଙ୍କ ନାମ: ଶ୍ରୀ <input type="text" class="w-250" placeholder="ସ୍ୱାମୀଙ୍କ ନାମ">
+                </div>
+                <div class="detail-row">
+                    • ସାକିନ (ଗ୍ରାମ): <input type="text" class="w-130" placeholder="ଗ୍ରାମ"> &nbsp;&nbsp; 
+                    • ପୋଷ୍ଟ: <input type="text" class="w-130" placeholder="ପୋଷ୍ଟ"> &nbsp;&nbsp; 
+                    • ଜିଲ୍ଲା: <input type="text" class="w-130" placeholder="ଜିଲ୍ଲା">।
+                </div>
+            </div>
+
+            <div class="certify-text" style="text-indent: 0; margin-top: 20px;">
+                ଆମ୍ଭମାନଙ୍କର ସାମାଜିକ ରୀତିନୀତି ଏବଂ ସମ୍ପୂର୍ଣ୍ଣ ଜ୍ଞାନ ଅନୁଯାୟୀ ସେ ପିତାଙ୍କ ବଂଶାନୁକ୍ରମେ ଜନ୍ମଗତ ଭାବେ 
+                <input type="text" class="w-180" placeholder="ଜାତିର ନାମ ଲେଖନ୍ତୁ"> ଜାତିର ଅଟନ୍ତି, ଯାହାକି ଓଡ଼ିଶା ସରକାରଙ୍କ ନିୟମାବଳୀ ଅନୁଯାୟୀ 
+                <strong>(ଅନୁସୂଚିତ ଜାତି / ଅନୁସୂଚିତ ଜନଜାତି / ପଛୁଆ ବର୍ଗ - SC / ST / OBC / SEBC)</strong> ଶ୍ରେଣୀଭୁକ୍ତ ଅଟେ। ତାଙ୍କର ଜାତି ପ୍ରମାଣପତ୍ର ପ୍ରସ୍ତୁତ କରିବା ନିମନ୍ତେ ଆମ୍ଭ ଗ୍ରାମବାସୀଙ୍କର କୌଣସି ଆପତ୍ତି ନାହିଁ। ଆମ୍ଭ ଦ୍ୱାରା ପ୍ରଦତ୍ତ ସମସ୍ତ ବିବରଣୀ ସତ୍ୟ ଅଟେ।
+            </div>
+
+            <div class="sign-table-title">ସାକ୍ଷ୍ୟ ପ୍ରଦାନକାରୀ ସମ୍ଭ୍ରାନ୍ତ ଗ୍ରାମବାସୀଙ୍କ ସ୍ୱାକ୍ଷର ତାଲିକା:</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%; text-align: center;">କ୍ରମିକ</th>
+                        <th style="width: 44%;">ଗ୍ରାମବାସୀ / ଭଦ୍ରଲୋକଙ୍କ ନାମ</th>
+                        <th style="width: 24%;">ମୋବାଇଲ୍ ନମ୍ବର</th>
+                        <th style="width: 24%;">ସ୍ୱାକ୍ଷର / ଟିପ ଚିହ୍ନ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="text-align: center;">୧</td><td><input type="text" class="table-input" placeholder="ନାମ ଟାଇପ୍ କରନ୍ତୁ"></td><td><input type="text" class="table-input" placeholder="ମୋବାଇଲ୍"></td><td></td></tr>
+                    <tr><td style="text-align: center;">୨</td><td><input type="text" class="table-input" placeholder="ନାମ ଟାଇପ୍ କରନ୍ତୁ"></td><td><input type="text" class="table-input" placeholder="ମୋବାଇଲ୍"></td><td></td></tr>
+                    <tr><td style="text-align: center;">୩</td><td><input type="text" class="table-input" placeholder="ନାମ ଟାଇପ୍ କରନ୍ତୁ"></td><td><input type="text" class="table-input" placeholder="ମୋବାଇଲ୍"></td><td></td></tr>
+                    <tr><td style="text-align: center;">୪</td><td><input type="text" class="table-input" placeholder="ନାମ ଟାଇପ୍ କରନ୍ତୁ"></td><td><input type="text" class="table-input" placeholder="ମୋବାଇଲ୍"></td><td></td></tr>
+                    <tr><td style="text-align: center;">୫</td><td><input type="text" class="table-input" placeholder="ନାମ ଟାଇପ୍ କରନ୍ତୁ"></td><td><input type="text" class="table-input" placeholder="ମୋବାଇଲ୍"></td><td></td></tr>
+                </tbody>
+            </table>
+
+            <table class="footer-layout">
+                <tr>
+                    <td>
+                        <strong>ସ୍ଥାନ:</strong> <input type="text" class="w-130" placeholder="ସ୍ଥାନ ଲେଖନ୍ତୁ"><br><br>
+                        <strong>ତାରିଖ:</strong> <input type="text" class="w-130" placeholder="DD-MM-YYYY"><br><br>
+                        <div class="seal-box">କାର୍ଯ୍ୟାଳୟ ସିଲ୍</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <br><br><br>
+                        <span style="border-top: 1px solid #2c3e50; padding-top: 5px; display: inline-block; min-width: 220px; text-align: center; font-weight: bold;">ୱାର୍ଡ ମେମ୍ବର / ସରପଞ୍ଚଙ୍କ ସ୍ୱାକ୍ଷର</span>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>
+premium_caste_certificate.html
+Displaying premium_caste_certificate.html.
